@@ -1,20 +1,45 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { View, TextInput, Button, StyleSheet, Keyboard } from 'react-native';
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+
+export default function TaskInput({ onAdd }) {
+const [text, setText] = useState('');
+
+
+function handleAdd() {
+if (!text.trim()) return;
+onAdd(text);
+setText('');
+Keyboard.dismiss();
 }
 
+
+return (
+<View style={styles.container}>
+<TextInput
+placeholder="Nova tarefa"
+value={text}
+onChangeText={setText}
+style={styles.input}
+onSubmitEditing={handleAdd}
+returnKeyType="done"
+/>
+<Button title="Adicionar" onPress={handleAdd} />
+</View>
+);
+}
+
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+container: { flexDirection: 'row', alignItems: 'center', marginVertical: 12 },
+input: {
+flex: 1,
+borderWidth: 1,
+borderColor: '#DDD',
+borderRadius: 8,
+paddingHorizontal: 12,
+paddingVertical: 8,
+marginRight: 8,
+backgroundColor: '#FFF'
+},
 });
